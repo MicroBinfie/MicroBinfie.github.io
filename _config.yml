@@ -20,10 +20,10 @@
 
 title: MicroBinfie Podcast
 email: microbinfie@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
-  This is the website for the MicroBinfie Podcast,
-  a discussion about the intersection between bioinformatics
-  and public health.
+description: >-
+  MicroBinfie is a podcast about microbial bioinformatics, pathogen genomics and public health,
+  with episode notes, timestamps and a free book.
+podcast_feed: "https://feeds.soundcloud.com/users/soundcloud:users:698218776/sounds.rss"
 baseurl: "/" # the subpath of your site, e.g. /blog
 url: "https://microbinfie.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: microbinfie
