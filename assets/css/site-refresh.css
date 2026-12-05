@@ -325,3 +325,10 @@
   border: 1px solid var(--mb-line);
   border-radius: .5rem;
 }
+
+.mb-press-map {
+  display: block;
+  width: 100%;
+  max-width: 474px;
+  height: auto;
+}
