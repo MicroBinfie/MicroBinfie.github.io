@@ -15,9 +15,16 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+SITE_HOST = "microbinfie.github.io"
+PUBLIC_PAGES = {
+    "index.html", "pages/Episodes.html", "pages/guests.html", "pages/about.html",
+    "pages/book.html", "pages/Press.html",
+}
 
 LEAKS = [
     ("heading marker", re.compile(r"(?:^|[\s“\"])#{1,6}(?=\s|$)", re.MULTILINE)),
@@ -42,11 +49,19 @@ class Page(HTMLParser):
         self.text: list[str] = []
         self.links: list[str] = []
         self.jsonld: list[str] = []
+        self.canonicals: list[str] = []
+        self.metadata: dict[str, str] = {}
         self._skip = 0
         self._ld = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "link" and a.get("rel") == "canonical" and a.get("href"):
+            self.canonicals.append(a["href"])
+        if tag == "meta":
+            name = a.get("name") or a.get("property")
+            if name and a.get("content"):
+                self.metadata[name] = a["content"]
         if tag in self.SKIP:
             self._skip += 1
         if tag == "script" and a.get("type") == "application/ld+json":
@@ -72,17 +87,32 @@ class Page(HTMLParser):
 
 
 def resolves(site: Path, page: Path, ref: str) -> bool:
-    u = urlparse(ref)
-    if u.scheme or ref.startswith(("#", "mailto:", "//", "data:", "javascript:")):
+    url = urlparse(ref)
+    if url.hostname and url.hostname != SITE_HOST:
         return True
-    path = unquote(u.path)
+    if url.scheme not in ("", "http", "https") or not url.path:
+        return True
+    path = unquote(url.path)
     target = (site / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
     return target.exists() or target.with_suffix(".html").exists() or (target / "index.html").exists()
+
+
+def check_search_metadata(path: str, page: Page) -> list[str]:
+    problems = []
+    canonical_path = "/" if path == "index.html" else f"/{path}"
+    canonical = f"https://{SITE_HOST}{canonical_path}"
+    if page.canonicals != [canonical] or page.metadata.get("og:url") != canonical:
+        problems.append(f"{path}: canonical URL and social URL must match {canonical}")
+    for name in ("description", "og:title", "og:description", "og:image", "og:image:alt"):
+        if not page.metadata.get(name, "").strip():
+            problems.append(f"{path}: missing {name}")
+    return problems
 
 
 def main(site: Path, episodes_json: Path | None) -> int:
     problems = []
     urls = {}
+    episode_pages: Counter[str] = Counter()
     for page in sorted(site.rglob("*.html")):
         if "assets/book" in str(page):
             continue  # the book's own single-page HTML edition is checked by the book's build
@@ -91,6 +121,7 @@ def main(site: Path, episodes_json: Path | None) -> int:
         text = "".join(p.text)
         rel = page.relative_to(site)
         urls["/" + str(rel)] = text
+        is_episode = False
         for label, pat in LEAKS:
             for m in pat.finditer(text):
                 ctx = re.sub(r"\s+", " ", text[max(0, m.start() - 40): m.end() + 40]).strip()
@@ -100,31 +131,34 @@ def main(site: Path, episodes_json: Path | None) -> int:
                 problems.append(f"{rel}: broken link {ref}")
         for block in p.jsonld:
             try:
-                json.loads(block)
+                entry = json.loads(block)
             except json.JSONDecodeError as e:
                 problems.append(f"{rel}: JSON-LD does not parse ({e})")
+                continue
+            if isinstance(entry, dict) and entry.get("@type") == "PodcastEpisode":
+                is_episode = True
+                link = entry.get("sameAs") or entry.get("associatedMedia", {}).get("contentUrl")
+                if not isinstance(link, str) or not link:
+                    problems.append(f"{rel}: podcast episode has no listening URL")
+                else:
+                    episode_pages[link.rstrip("/")] += 1
+        if is_episode or str(rel) in PUBLIC_PAGES:
+            problems.extend(check_search_metadata(str(rel), p))
     if episodes_json:
         episodes = json.loads(episodes_json.read_text())
         listing = urls.get("/pages/Episodes.html", "")
         llms = (site / "llms.txt").read_text() if (site / "llms.txt").exists() else ""
-        posts = [u for u in urls if re.match(r"^/\d{4}/", u)]
         for ep in episodes:
-            if not any(ep["link"] in (site / u.lstrip("/")).read_text() for u in posts):
+            if not episode_pages[ep["link"].rstrip("/")]:
                 problems.append(f"episode has no page: {ep['title']}")
             if ep["link"] not in llms:
                 problems.append(f"llms.txt misses: {ep['title']}")
         n_list = listing.count("Listen on SoundCloud")
         if n_list != len(episodes):
             problems.append(f"Episodes page lists {n_list} episodes, the feed has {len(episodes)}")
-        pages_per_link: dict[str, int] = {}
-        for u in posts:
-            body = (site / u.lstrip("/")).read_text()
-            for ep in episodes:
-                if f'"contentUrl":"{ep["link"]}"' in body.replace(" ", ""):
-                    pages_per_link[ep["link"]] = pages_per_link.get(ep["link"], 0) + 1
-        for link, n in pages_per_link.items():
-            if n > 1:
-                problems.append(f"{n} pages claim episode {link}")
+    for link, n in episode_pages.items():
+        if n > 1:
+            problems.append(f"{n} pages claim episode {link}")
     known_file = Path(__file__).with_name("check_site_known.txt")
     known = [line.strip() for line in known_file.read_text().splitlines()
              if line.strip() and not line.startswith("#")] if known_file.exists() else []
