@@ -27,7 +27,7 @@
 
 {% unless page.book or page.url == "/404.html" %}
 <dialog class="mb-book-promo" id="mb-book-promo" aria-labelledby="mb-book-promo-title">
-  <div class="mb-book-promo-content">
+  <div class="mb-book-promo-content" data-nosnippet>
     <img src="{{ '/assets/book/cover-small.jpg' | relative_url }}" alt="" width="120" loading="lazy">
     <div>
       <h2 id="mb-book-promo-title">Nobody Wrote This Down</h2>

@@ -1,16 +1,25 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 {%- include snippets/get-article-title.html article=page -%}
-<title>{%- if __return -%}{{ __return }} - {{ site.title }}{%- else -%}{{ site.title }}{%- endif -%}</title>
-
-<meta name="description" content="{%- if page.description -%}{{ page.description | strip_html | strip_newlines | strip | truncate: 160 }}{%- elsif page.excerpt -%}{{ page.excerpt | strip_html | strip_newlines | strip | truncate: 160 }}{%- else -%}{{ site.description }}{%- endif -%}">
-<link rel="canonical" href="{%- include snippets/page-url.html -%}">
+{%- assign page_title = __return | default: site.title -%}
+{%- assign page_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- capture canonical_url -%}{%- include snippets/page-url.html -%}{%- endcapture -%}
+{%- assign canonical_url = canonical_url | strip -%}
+<title>{{ page_title | escape_once }}{% if page_title != site.title %} - {{ site.title | escape_once }}{% endif %}</title>
+<meta name="description" content="{{ page_description | escape_once }}">
+<link rel="canonical" href="{{ canonical_url | escape }}">
+{%- if page.url == '/404.html' %}
+<meta name="robots" content="noindex">
+{%- endif %}
 
 {%- assign _paths_rss = site.paths.rss | default: site.data.variables.default.paths.rss -%}
 {%- include snippets/get-nav-url.html path=_paths_rss -%}
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ __return }}">
+{%- if site.podcast_feed %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} audio feed" href="{{ site.podcast_feed | escape }}">
+{%- endif %}
 
 {%- include head/favicon.html -%}
 

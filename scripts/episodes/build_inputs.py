@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import urllib.request
 from pathlib import Path
 
 from defusedxml import ElementTree
+import yaml
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent.parent
@@ -26,7 +26,8 @@ ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
 
 def feed() -> list[dict]:
-    root = ElementTree.fromstring(urllib.request.urlopen(RSS, timeout=60).read())
+    with urllib.request.urlopen(RSS, timeout=60) as response:
+        root = ElementTree.parse(response).getroot()
     out = []
     for it in root.iter("item"):
         guid = it.findtext("guid") or ""
@@ -43,10 +44,17 @@ def feed() -> list[dict]:
 
 def existing_posts() -> dict[str, str]:
     posts = {}
-    for p in (SITE / "_posts").glob("*.md"):
-        m = re.search(r"^link:\s*(\S+)", p.read_text(encoding="utf-8"), re.MULTILINE)
-        if m:
-            posts[m.group(1).rstrip("/")] = p.name
+    for post in (SITE / "_posts").glob("*.md"):
+        text = post.read_text(encoding="utf-8")
+        if not text.startswith("---\n"):
+            continue
+        frontmatter, separator, _ = text[4:].partition("\n---\n")
+        if not separator:
+            continue
+        metadata = yaml.safe_load(frontmatter) or {}
+        link = metadata.get("link")
+        if isinstance(link, str) and link.strip():
+            posts[link.strip().rstrip("/")] = post.name
     return posts
 
 
