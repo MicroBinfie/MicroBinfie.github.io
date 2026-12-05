@@ -1,6 +1,7 @@
 ---
 title:  Press
 layout: page
+description: "MicroBinfie podcast reviews and coverage, press artwork, historical listening figures, guest appearances and theme music credits."
 #sidebar:
 #  nav: header
 lightbox: true
@@ -8,6 +9,27 @@ lightbox: true
 
 The following multimedia is free for the public to use.
 If you invite us or use our multimedia, please let us know, so that we might link to your work from this page!
+
+<section aria-labelledby="mb-coverage">
+  <h2 id="mb-coverage">Reviews and coverage</h2>
+  <ul class="mb-coverage-grid">
+    <li class="mb-coverage-card">
+      <h3>Genius Lab Gear</h3>
+      <p>Included MicroBinfie in its roundup of 15 microbiology podcasts and praised how clearly the hosts explain the science.</p>
+      <a href="https://geniuslabgear.com/blogs/for-scientists/best-microbiology-podcasts">Read the podcast roundup</a>
+    </li>
+    <li class="mb-coverage-card">
+      <h3>Quadram Institute</h3>
+      <p>How the podcast grew out of an online bioinformatics community and launched in 2019.</p>
+      <a href="https://quadram.ac.uk/micro-bioinformatics-podcast/">Read the launch story</a>
+    </li>
+    <li class="mb-coverage-card">
+      <h3>Apple Podcasts</h3>
+      <p>See listener ratings for MicroBinfie and leave your own rating or review on Apple Podcasts.</p>
+      <a href="https://podcasts.apple.com/gb/podcast/micro-binfie-podcast/id1479852809">See listener ratings</a>
+    </li>
+  </ul>
+</section>
 
 ## Podcast metrics
 
@@ -34,6 +56,8 @@ _Last updated 2024-10-28_:
 ## Artwork
 
 ### Current artwork
+
+<a href="{{ '/assets/artwork/microbinfie-social.jpg' | relative_url }}"><img class="mb-press-preview" src="{{ '/assets/artwork/microbinfie-social.jpg' | relative_url }}" alt="MicroBinfie Podcast share image with the yellow microbe mascot" width="1200" height="630" loading="lazy"></a>
 
 <img src="{{ '/assets/artwork/microbinfie-logo-2024.png' | relative_url }}"
     alt="yellow bacterium"

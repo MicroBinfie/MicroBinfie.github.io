@@ -1,7 +1,7 @@
 ---
 title: "Nobody Wrote This Down"
 layout: page
-description: "Nobody Wrote This Down: seven years of the MicroBinfie podcast, by Nabil-Fareed Alikhan, Lee Katz and Andrew J. Page. Free to read as EPUB, PDF and more; paperback on Amazon."
+description: "Nobody Wrote This Down collects seven years of the MicroBinfie podcast. Read the book free online or download the EPUB and PDF editions."
 book:
   name: "Nobody Wrote This Down"
   subtitle: "Seven years of the MicroBinfie podcast"
