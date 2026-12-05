@@ -247,16 +247,17 @@
 .mb-book-promo p { margin: .6rem 0 1rem; }
 .mb-book-promo img { display: block; width: 100%; height: auto; }
 .mb-book-promo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.mb-primary-action {
+.mb-book-promo-actions :is(a, button) { font: 600 1rem/1.35 var(--mb-text); }
+.mb-book-promo .mb-book-promo-actions a.mb-primary-action {
   display: inline-block;
   padding: .5rem .75rem;
   border: 1px solid var(--mb-violet);
   border-radius: .35rem;
   background: var(--mb-violet);
   color: white;
-  font-weight: 600;
+  text-decoration: none;
 }
-.mb-primary-action:hover { color: white; text-decoration: underline; }
+.mb-book-promo .mb-book-promo-actions a.mb-primary-action:hover { background: #3e286c; }
 .mb-site :is(button, input, select):focus-visible { outline: 2px solid var(--mb-violet); outline-offset: 3px; }
 
 @media (max-width: 560px) {
