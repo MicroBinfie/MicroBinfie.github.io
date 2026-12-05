@@ -54,4 +54,10 @@
 }
 </script>
 {%- endif -%}
+{%- if page.homepage_refresh %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@800&amp;family=Host+Grotesk:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+{%- endif %}
 <!-- end custom head snippets -->

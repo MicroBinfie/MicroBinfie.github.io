@@ -1,0 +1,58 @@
+.mb-home {
+  color-scheme: light;
+  --paper: #fffefa; --ink: #251934; --muted: #544a60;
+  --gold: #ffd34d; --violet: #513786;
+  --line: #ded8e5; --hero: #eee7fb; --card: #f5f0fa;
+  --display: "Darker Grotesque", "Arial Narrow", Arial, sans-serif;
+  --text: "Host Grotesk", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--text);
+}
+.mb-home *, .mb-home *::before, .mb-home *::after { box-sizing: border-box; }
+.mb-home a { color: var(--violet); text-underline-offset: .2em; }
+.mb-home .mb-button { color: white; }
+.mb-home .mb-listen, .mb-home .mb-episodes a { color: var(--ink); }
+.mb-home a:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px; }
+.mb-shell { width: min(1240px, calc(100% - 4rem)); margin-inline: auto; }
+.mb-hero { background: var(--hero); }
+.mb-hero-grid { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); align-items: center; gap: clamp(1.5rem, 4.5vw, 4.25rem); padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+.mb-home h1, .mb-home h2, .mb-home p, .mb-home figure { margin: 0; }
+.mb-home h1 { font: 800 clamp(3rem, 6vw, 5.3rem)/.9 var(--display); letter-spacing: -.04em; }
+.mb-home .mb-intro { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 44ch; margin: 1.3rem 0 1.55rem; color: var(--muted); }
+.mb-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.4rem; font-weight: 700; }
+.mb-button { display: inline-flex; align-items: center; gap: .6rem; padding: .65rem .95rem; border-radius: 6px; background: var(--violet); color: white; text-decoration: none; }
+.mb-button:hover { background: #3e286c; }
+.mb-play { width: 0; height: 0; border-block: .34rem solid transparent; border-left: .54rem solid currentColor; }
+.mb-mascot { display: block; justify-self: center; width: min(100%, 186px); height: auto; }
+.mb-feature { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: center; gap: .85rem; padding: clamp(1rem, 2.4vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.mb-feature .mb-feature-label { margin-bottom: .38rem; color: var(--violet); font-size: .83rem; font-weight: 700; }
+.mb-feature h2 { font: 800 clamp(1.8rem, 3.2vw, 2.65rem)/.96 var(--display); letter-spacing: -.025em; }
+.mb-feature .mb-actions { gap: .5rem 1rem; font-size: .93rem; margin-top: 1rem; }
+.mb-listen { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; }
+.mb-listen:hover { text-decoration: underline; }
+.mb-play-disc { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: var(--gold); }
+.mb-play-disc .mb-play { margin-left: .13rem; }
+.mb-listen:hover .mb-play-disc { background: #ffe484; }
+.mb-archive { padding: 2.5rem 0 2.65rem; }
+.mb-section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; }
+.mb-section-head h2 { font: 800 2.3rem/1 var(--display); letter-spacing: -.025em; }
+.mb-episodes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.mb-episodes > li > a { display: block; height: 100%; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+.mb-episodes a:hover strong { text-decoration: underline; }
+.mb-home .mb-episodes p { font-size: .93rem; color: var(--muted); margin-top: .2rem; }
+.mb-original { padding-block: 1.25rem 3rem; }
+.mb-home .mb-original :is(h2, h3, p) { margin-block: .75rem; }
+.mb-original iframe { border: 0; }
+@media (max-width: 760px) {
+  .mb-shell { width: calc(100% - 2rem); }
+  .mb-hero-grid { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2rem; }
+}
+@media (max-width: 580px) {
+  .mb-home h1 { font-size: clamp(2.65rem, 10vw, 3.75rem); }
+  .mb-episodes { grid-template-columns: 1fr; gap: .8rem; }
+}
+@media (max-width: 380px) {
+  .mb-feature { grid-template-columns: 1fr; }
+  .mb-mascot { justify-self: start; width: 105px; }
+}
