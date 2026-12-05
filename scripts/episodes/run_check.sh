@@ -13,10 +13,22 @@ if [ $# -eq 0 ]; then
   for d in work/draft/*.json; do set -- "$@" "$(basename "$d" .md.json)"; done
 fi
 for id in "$@"; do
+  case "$id" in ''|*[!0-9]*) printf 'Invalid episode ID: %s\n' "$id" >&2; exit 1 ;; esac
   { cat prompts/check.md; printf '\n\n# THE EPISODE\n\n'; cat "work/in/$id.md";
     printf '\n\n# THE DRAFT\n\n'; cat "work/draft/$id.md.json"; } > "work/checkin/$id.md"
 done
 printf '%s\n' "$@" | xargs -P "$JOBS" -I{} bash -c '
-  [ -s "work/checked/{}.json" ] && exit 0
-  "$0" --effort high --tools "" --budget 3 --cwd "$PWD" "work/checkin/{}.md" \
-    > "work/checked/{}.json" 2> "work/checked/{}.err" && echo "ok   {}" || echo "FAIL {}"' "$OPUS"
+  launcher="$1"
+  id="$2"
+  output="work/checked/$id.json"
+  [ -s "$output" ] && exit 0
+  temporary="$(mktemp "work/checked/$id.XXXXXX")" || exit 1
+  trap '\''rm -f "$temporary"'\'' EXIT
+  if "$launcher" --effort high --tools "" --budget 3 --cwd "$PWD" "work/checkin/$id.md" \
+      > "$temporary" 2> "work/checked/$id.err" && [ -s "$temporary" ]; then
+    mv "$temporary" "$output" || exit 1
+    printf "ok   %s\n" "$id"
+  else
+    printf "FAIL %s\n" "$id" >&2
+    exit 1
+  fi' _ "$OPUS" "{}"

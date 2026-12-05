@@ -3,8 +3,8 @@
     python scripts/episodes/render.py
 
 Every episode in work/episodes.json gets exactly one post. An episode that already has a post
-keeps its file name (so its URL does not change) and its original show notes, which are read from
-origin/main every time, so running this again gives the same result. Episodes without a post get a
+keeps its file name (so its URL does not change), original show notes and redirects. Re-running
+reads the existing Show notes section instead of appending a copy of the article. Episodes without a post get a
 new one named the way scripts/import_microbinfie.py names them. An episode with no transcript yet
 gets its show notes and the player, and no article.
 """
@@ -13,10 +13,10 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 import textwrap
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from html import escape
 from pathlib import Path
 
 import yaml
@@ -36,10 +36,11 @@ LINK_FIXES = {
 }
 
 
-def original(name: str) -> str | None:
-    r = subprocess.run(["git", "-C", str(SITE), "show", f"origin/main:_posts/{name}"],
-                       capture_output=True, text=True, check=False)
-    return r.stdout if r.returncode == 0 else None
+def read_existing_post(name: str) -> str:
+    if Path(name).name != name:
+        raise ValueError(f"Expected an episode filename, got {name!r}")
+    path = POSTS / name
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
 def split_front(text: str) -> tuple[dict, str]:
@@ -67,14 +68,17 @@ def seek(link: str, t: str) -> str:
 
 def embed(track: str, link: str, title: str) -> str:
     return (f'<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" '
-            f'title="{title}" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/'
+            f'title="{escape(title, quote=True)}" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/'
             f'tracks/{track}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true'
             f'&show_user=true&show_reposts=false&show_teaser=false"></iframe>\n\n'
             f'[Listen to {title} on SoundCloud]({link})')
 
 
 def old_show_notes(body: str) -> str:
-    """An existing post's own text, minus the old player (whose caption named the wrong episode)."""
+    """Extract notes from a generated post, or keep the text of a hand-written post."""
+    _, separator, notes = body.partition("\n## Show notes\n")
+    if separator:
+        return notes.strip()
     body = re.sub(r"<iframe.*?</iframe>(<div.*?</div>)?", "", body, flags=re.DOTALL)
     body = re.sub(r"^#\s+", "### ", body, flags=re.MULTILINE)
     return body.strip()
@@ -87,7 +91,7 @@ def feed_show_notes(notes: str) -> str:
                        for p in paras)
 
 
-def article_body(a: dict, link: str) -> str:
+def article_body(a: dict) -> str:
     out = [f"*{a['headline']}*", "", a["summary"].strip(), ""]
     return "\n".join(out)
 
@@ -140,18 +144,20 @@ def main() -> None:
     for ep in episodes:
         number, title = number_and_title(ep)
         name = ep.get("post") or by_number.get(number)
-        orig_fm, orig_body = split_front(original(name) or "") if name else ({}, "")
+        orig_fm, orig_body = split_front(read_existing_post(name)) if name else ({}, "")
         # Episodes 67 and 68 each had a second, hand-written post with no link and richer notes.
         # Its notes become this page's show notes; its file goes and its URL redirects here.
-        redirect_from = []
+        redirects = orig_fm.get("redirect_from") or []
+        redirect_from = [redirects] if isinstance(redirects, str) else list(redirects)
         twin = by_number.get(number) if ep.get("post") else None
         if twin and twin != name:
-            twin_fm, twin_body = split_front(original(twin) or "")
+            twin_fm, twin_body = split_front(read_existing_post(twin))
             if twin_body.strip():
                 orig_body = twin_body
             day = str(twin_fm.get("date", twin[:10]))[:10].replace("-", "/")
-            redirect_from.append(f"/{day}/{Path(twin).stem[11:]}.html")
-            (POSTS / twin).unlink(missing_ok=True)
+            twin_url = f"/{day}/{Path(twin).stem[11:]}.html"
+            if twin_url not in redirect_from:
+                redirect_from.append(twin_url)
         if not name:
             day = parsedate_to_datetime(ep["pubdate"]).strftime("%Y-%m-%d")
             name = f"{day}-{ep['link'].rstrip('/').split('/')[-1]}.md"
@@ -161,7 +167,10 @@ def main() -> None:
         art = None
         if ep.get("id") and (WORK / "final" / f"{ep['id']}.json").exists():
             art = json.loads((WORK / "final" / f"{ep['id']}.json").read_text())
-        fm = {"layout": "page", "title": title, "date": str(date), "link": ep["link"],
+        if not art and "\n## In this episode\n" in orig_body:
+            print(f"Kept {name}: no checked article is available")
+            continue
+        fm = {**orig_fm, "layout": "page", "title": title, "date": str(date), "link": ep["link"],
               "episode": number, "soundcloud_track": ep["track"],
               "tags": ["microbinfie", "podcast"]}
         if redirect_from:
@@ -172,20 +181,23 @@ def main() -> None:
         if art:
             fm.update({"description": art["description"], "excerpt": art["description"],
                        "headline": art["headline"],
-                       "guests": [p["name"] for p in art.get("people", [])
-                                  if p.get("role") in ("guest", "panellist")],
+                       "guests": orig_fm.get("guests", [p["name"] for p in art.get("people", [])
+                                                      if p.get("role") in ("guest", "panellist")]),
                        "topics": art.get("topics", []),
                        "faq": [{"q": f["q"], "a": f["a"]} for f in art.get("faq", [])]})
-            body = "\n".join([article_body(art, ep["link"]), embed(ep["track"], ep["link"], title), "",
+            body = "\n".join([article_body(art), embed(ep["track"], ep["link"], title), "",
                               article_sections(art, ep["link"]), "## Show notes", "", notes, ""])
         else:
             first = re.sub(r"<[^>]+>|[*_`#>]|\[|\]\([^)]*\)", "", notes)
             first = re.sub(r"\s+", " ", first).strip()
-            fm.update({"description": first[:157].rsplit(" ", 1)[0] + ("…" if len(first) > 157 else ""),
-                       "excerpt": first[:157].rsplit(" ", 1)[0] + ("…" if len(first) > 157 else "")})
+            description = first if len(first) <= 160 else first[:157].rsplit(" ", 1)[0] + "…"
+            fm.setdefault("description", description)
+            fm.setdefault("excerpt", fm["description"])
             body = "\n".join([embed(ep["track"], ep["link"], title), "", "## Show notes", "", notes, ""])
         front = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=1000)
         (POSTS / name).write_text(f"---\n{front}---\n\n{body}", encoding="utf-8")
+        if twin and twin != name:
+            (POSTS / twin).unlink(missing_ok=True)
         written += 1
     print(f"{written} episode posts written into {POSTS}")
 
