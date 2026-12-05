@@ -182,7 +182,21 @@
   height: 100%;
   object-fit: cover;
 }
-.mb-host-portrait--andrew img { transform: scale(1.45); transform-origin: 10% 70%; }
+/* Frame each face using the composition of its source photo. */
+.mb-host-portrait--nabil img {
+  transform: scale(1.98);
+  transform-origin: right 10%;
+}
+.mb-host-portrait--lee img {
+  object-position: center top;
+  transform: scale(1.15);
+  transform-origin: right top;
+}
+.mb-host-portrait--andrew img {
+  object-position: left center;
+  transform: scale(1.5);
+  transform-origin: left 85%;
+}
 .mb-inner .js-article-content .mb-host h3 { margin: 0 0 .2rem; font-size: 1.15rem; }
 .mb-inner .js-article-content .mb-host-role { margin: 0; color: var(--mb-muted); font-size: .88rem; line-height: 1.45; }
 .mb-host-bio { margin: .85rem 0 1rem; }
