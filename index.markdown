@@ -3,10 +3,14 @@
 # To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 
 layout: page
+full_width: true
+article_header: false
+homepage_refresh: true
 #sidebar:
 #  nav: header
 ---
 
+{% capture original_home_content %}
 Microbial Bioinformatics is a rapidly changing field marrying computer science and microbiology. Join us as we share some tips and tricks we’ve learnt over the years. If you’re student just getting to grips to the field, or someone who just wants to keep tabs on the latest and greatest - this podcast is for you.
 
 ## The book: *Nobody Wrote This Down*
@@ -50,3 +54,48 @@ of what was discussed, timestamps to jump to, and a link to listen.
 
 [![Image](/assets/artwork/microbinfie-logo-2024.png){:.circle.border.shadow.image--md}  
 https://soundcloud.com/microbinfie/tracks](https://soundcloud.com/microbinfie/tracks)
+{% endcapture %}
+
+
+<div class="mb-home">
+  <section class="mb-hero" aria-labelledby="mb-intro-title">
+    <div class="mb-shell mb-hero-grid">
+      <div>
+        <h1 id="mb-intro-title">Microbial<br>bioinformatics,<br>in conversation.</h1>
+        <p class="mb-intro">A podcast about microbial genomes, the tools we use, and what we’ve learnt along the way.</p>
+        <div class="mb-actions">
+          <a class="mb-button" href="https://soundcloud.com/microbinfie/trailer"><span class="mb-play" aria-hidden="true"></span> Play the trailer</a>
+          <a href="{{ '/pages/Episodes.html' | relative_url }}">Browse episodes</a>
+        </div>
+      </div>
+      <article class="mb-feature" aria-labelledby="mb-feature-title">
+        <div>
+          <p class="mb-feature-label">Featured episode · 118</p>
+          <h2 id="mb-feature-title">Real bioinformaticians react to Jurassic Park</h2>
+          <div class="mb-actions">
+            <a class="mb-listen" href="https://soundcloud.com/microbinfie/real-bioinformaticians-react-to-jurassic-park"><span class="mb-play-disc" aria-hidden="true"><span class="mb-play"></span></span> Listen</a>
+            <a href="{% post_url 2023-12-21-real-bioinformaticians-react-to-jurassic-park %}">Episode notes</a>
+          </div>
+        </div>
+        <img class="mb-mascot" src="{{ '/assets/images/logo/logo.png' | relative_url }}" width="186" height="213" alt="The MicroBinfie mascot, a smiling yellow microbe in a lab coat">
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-shell mb-archive" aria-labelledby="mb-archive-title">
+    <div class="mb-section-head">
+      <h2 id="mb-archive-title">From the archive</h2>
+      <a href="{{ '/pages/Episodes.html' | relative_url }}">All episodes <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="mb-episodes">
+      <li><a href="{% post_url 2023-03-09-early-days-of-mlst %}"><strong>Early days of MLST</strong><p>Why seven genes, and what sequence types still tell us.</p></a></li>
+      <li><a href="{% post_url 2023-05-25-seqcode-a-nomenclatural-code-for-prokaryotes-described-from-sequence-data %}"><strong>SeqCode</strong><p>How do you name a microbe you’ve never grown?</p></a></li>
+      <li><a href="{% post_url 2026-07-23-153-seebot %}"><strong>Seebot</strong><p>What makes a bioinformatics tool easier to use and maintain?</p></a></li>
+    </ul>
+  </section>
+
+  <div class="mb-shell mb-original article__content">
+    {{ original_home_content | markdownify }}
+    <p><a href="https://www.happykhan.com/microbinfie/guests">Browse the podcast guest directory</a></p>
+  </div>
+</div>
