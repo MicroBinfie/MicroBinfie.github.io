@@ -21,47 +21,58 @@ description: Browse guests of the MicroBinfie Podcast and find their episodes.
     {%- assign guest_names = guest_names | concat: new_name -%}
   {%- endunless -%}
 {%- endfor -%}
-{%- assign guest_names = guest_names | sort_natural -%}
+{%- assign guest_cards = "" | split: "," -%}
+{%- comment -%} Subtract from a fixed-width starting rank so more appearances sort first. {%- endcomment -%}
+{%- assign rank_start = episodes.size | prepend: "1" -%}
 
-<p>Meet {{ guest_names.size }} of the people who’ve joined us on MicroBinfie. Open a guest’s appearances to find their episode notes.</p>
+{%- for name in guest_names -%}
+  {%- assign profile = profiles | where: "name", name | first -%}
+  {%- assign matching_names = name | split: "|" -%}
+  {%- if profile.aliases -%}
+    {%- assign matching_names = matching_names | concat: profile.aliases -%}
+  {%- endif -%}
+  {%- assign appearances = 0 -%}
+  {%- capture appearance_links -%}
+    {%- for episode in episodes -%}
+      {%- assign number = episode.episode | append: "" -%}
+      {%- assign appears = false -%}
+      {%- if profile.episodes contains number -%}
+        {%- assign appears = true -%}
+      {%- else -%}
+        {%- for guest in episode.guests -%}
+          {%- if matching_names contains guest -%}
+            {%- assign appears = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if appears -%}
+        {%- assign appearances = appearances | plus: 1 -%}
+        <li><a href="{{ episode.url | relative_url }}">{{ episode.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if appearances > 0 -%}
+    {%- capture ranked_card -%}
+    {{ rank_start | minus: appearances }}{{ name | downcase | escape }}<!-- guest card -->
+    <li class="mb-guest">
+      <h2>{% if profile.url %}<a href="{{ profile.url | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}</h2>
+      {%- if profile.role %}<p>{{ profile.role | escape }}</p>{% endif -%}
+      <details>
+        <summary>{{ appearances }} {% if appearances == 1 %}appearance{% else %}appearances{% endif %}</summary>
+        <ul>{{ appearance_links }}</ul>
+      </details>
+    </li>
+    {%- endcapture -%}
+    {%- assign guest_cards = guest_cards | push: ranked_card -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign guest_cards = guest_cards | sort -%}
+
+<p>Meet {{ guest_cards.size }} of the people who’ve joined us on MicroBinfie. Open a guest’s appearances to find their episode notes.</p>
 
 <ul class="mb-guests">
-  {%- for name in guest_names -%}
-    {%- assign profile = profiles | where: "name", name | first -%}
-    {%- assign matching_names = name | split: "|" -%}
-    {%- if profile.aliases -%}
-      {%- assign matching_names = matching_names | concat: profile.aliases -%}
-    {%- endif -%}
-    {%- assign appearances = 0 -%}
-    {%- capture appearance_links -%}
-      {%- for episode in episodes -%}
-        {%- assign number = episode.episode | append: "" -%}
-        {%- assign appears = false -%}
-        {%- if profile.episodes contains number -%}
-          {%- assign appears = true -%}
-        {%- else -%}
-          {%- for guest in episode.guests -%}
-            {%- if matching_names contains guest -%}
-              {%- assign appears = true -%}
-              {%- break -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-        {%- if appears -%}
-          {%- assign appearances = appearances | plus: 1 -%}
-          <li><a href="{{ episode.url | relative_url }}">{{ episode.title | escape }}</a></li>
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endcapture -%}
-    {%- if appearances > 0 -%}
-      <li class="mb-guest">
-        <h2>{% if profile.url %}<a href="{{ profile.url | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}</h2>
-        {%- if profile.role %}<p>{{ profile.role | escape }}</p>{% endif -%}
-        <details>
-          <summary>{{ appearances }} {% if appearances == 1 %}appearance{% else %}appearances{% endif %}</summary>
-          <ul>{{ appearance_links }}</ul>
-        </details>
-      </li>
-    {%- endif -%}
+  {%- for card in guest_cards -%}
+    {{ card | split: "<!-- guest card -->" | last }}
   {%- endfor -%}
 </ul>
