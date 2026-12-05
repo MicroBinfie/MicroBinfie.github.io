@@ -22,18 +22,40 @@
         {%- include author-links.html author=_site_author -%}
       </div>
     </div>
-    {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-    {%- assign _locale_copyright_dates = __return -%}
-    <div class="site-info mt-2">
-      <div>
-        {%- include snippets/get-locale-string.html key='COPYRIGHT_DATES' -%}
-        {%- assign _locale_copyright_dates = __return -%}
-        © {{ site.title }} {{ _locale_copyright_dates }},
-        Powered by <a title="Jekyll is a simple, blog-aware, static site generator." href="http://jekyllrb.com/">Jekyll</a> & <a
-        title="TeXt is a super customizable Jekyll theme." href="https://github.com/kitian616/jekyll-TeXt-theme">TeXt Theme</a>.
-        <br />
-        Statements here are our opinions and not necessarily those of our employers.
+  </div>
+</footer>
+
+{% unless page.book or page.url == "/404.html" %}
+<dialog class="mb-book-promo" id="mb-book-promo" aria-labelledby="mb-book-promo-title">
+  <div class="mb-book-promo-content">
+    <img src="{{ '/assets/book/cover-small.jpg' | relative_url }}" alt="" width="120" loading="lazy">
+    <div>
+      <h2 id="mb-book-promo-title">Nobody Wrote This Down</h2>
+      <p>Seven years of the MicroBinfie Podcast, collected in a book. Read it free online or download the EPUB or PDF.</p>
+      <div class="mb-book-promo-actions">
+        <a class="mb-primary-action" href="{{ '/pages/book.html' | relative_url }}">Read the free book</a>
+        <form method="dialog"><button type="submit" autofocus>Continue browsing</button></form>
       </div>
     </div>
   </div>
-</footer>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.getElementById('mb-book-promo');
+    const key = 'microbinfie.book-intro.v1';
+
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    window.setTimeout(() => {
+      if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, 'seen');
+      } catch {
+        return;
+      }
+      dialog.showModal();
+    }, 1800);
+  })();
+</script>
+{% endunless %}
