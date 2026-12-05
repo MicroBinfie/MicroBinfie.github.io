@@ -39,7 +39,7 @@ _Last updated 2024-10-28_:
 * 81,658 plays
 * 50 countries
 
-![The heatmap of podcast listens over time](/assets/images/map-heatmap.png)
+<img class="mb-press-map" src="{{ '/assets/images/map-heatmap.png' | relative_url }}" alt="Heatmap of podcast listens over time" width="474" height="242" loading="lazy">
 
 ### History of the podcast
 
