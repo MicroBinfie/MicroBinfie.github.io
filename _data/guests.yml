@@ -1,0 +1,466 @@
+# Historical directory imported from https://www.happykhan.com/microbinfie/guests.
+# For new appearances, use the guest name in the episode post’s guests list.
+# Add an entry here only to supply a profile, recognise an alias or restore a historical credit.
+- name: Abdoulie Kanteh
+  role: Genomics Core Facility, MRC Unit The Gambia
+  episodes:
+  - '50'
+- name: Abdul Sesay
+  role: London School of Hygiene and Tropical Medicine (Gambia)
+  episodes:
+  - '18'
+- name: Alison Mather
+  role: Group Leader, Quadram Institute Bioscience
+  episodes:
+  - '31'
+- name: Anna Price
+  role: Research Software Engineer, Cardiff University
+  episodes:
+  - '42'
+  - '41'
+- name: Anthony Underwood
+  role: Centre for Genomic Pathogen Surveillance
+  episodes:
+  - '76'
+- name: Arthur Shem Kasambula
+  role: Independent Bioinformatics Consultant
+  url: https://pathoplexus.org/about/development-team
+  episodes:
+  - '145'
+  - '144'
+- name: Brooke Talbot
+  role: PhD Graduate, Emory University
+  episodes:
+  - '134'
+- name: C. Titus Brown
+  aliases:
+  - Titus Brown
+  role: Professor of Population Health & Reproduction, UC Davis
+  url: https://github.com/ctb
+  episodes:
+  - '121'
+  - '120'
+  - '119'
+  - '117'
+- name: Christine Lee
+  role: Head of Live Lab, US CDC
+  url: https://scholar.google.com/citations?user=pmk8xwsAAAAJ&hl=en
+  episodes:
+  - '128'
+- name: Clement Tsui
+  role: Weill Cornell Medicine, Qatar
+  episodes:
+  - '76'
+- name: Conor Meehan
+  role: Associate Professor, Nottingham Trent University
+  url: https://www.ntu.ac.uk/staff-profiles/science-technology/conor-meehan
+  episodes:
+  - '68'
+  - '67'
+  - '65'
+  - '64'
+  - '17'
+  - '16'
+  - '12'
+  - '11'
+- name: Curtis Kapsak
+  role: CDC Contractor, Theiagen Genomics
+  episodes:
+  - '58'
+  - '57'
+- name: Cynney Walters
+  role: Bioinformatician, US CDC
+  url: https://www.linkedin.com/in/cynney-walters-763111190
+  episodes:
+  - '128'
+- name: Danny Park
+  aliases:
+  - Danny
+  role: Group Leader for Viral Computational Genomics, Broad Institute of MIT and Harvard
+  url: https://www.broadinstitute.org/bios/daniel-park-phd
+  episodes:
+  - '90'
+  - '89'
+- name: Dany Beste
+  role: Senior Lecturer in Microbial Metabolism, University of Surrey
+  episodes:
+  - '65'
+  - '64'
+- name: David Baker
+  role: Head of Sequencing, Quadram Institute Bioscience
+  episodes:
+  - '23'
+  - '18'
+- name: David Mahoney
+  role: PhD Student, Dalhousie University
+  episodes:
+  - '132'
+- name: Duncan MacCannell
+  role: CDC Office of Advanced Molecular Detection
+  episodes:
+  - '26'
+- name: Ed Feil
+  role: Professor of Bacterial Evolution, University of Bath
+  episodes:
+  - '102'
+  - '101'
+- name: Emma Griffiths
+  role: Postdoctoral Researcher, Simon Fraser University
+  url: https://bioinformatics.ca/instructors/emma-griffiths/
+  episodes:
+  - '111'
+  - '54'
+  - '53'
+  - '38'
+  - '37'
+  - '26'
+- name: Emma Hodcroft
+  role: Molecular Epidemiologist, Swiss Tropical and Public Health Institute
+  url: https://pathoplexus.org/about/eb
+  episodes:
+  - '145'
+  - '144'
+  - '94'
+  - '87'
+  - '86'
+- name: Emma Waters
+  role: Postdoctoral Researcher, Quadram Institute Bioscience
+  episodes:
+  - '106'
+  - '105'
+- name: Erin Young
+  role: Utah Public Health Laboratory, Bioinformatician
+  episodes:
+  - '133'
+  - '79'
+  - '78'
+- name: Finlay Maguire
+  aliases:
+  - Fin
+  - Finlay McGuire
+  - Finn McGuire
+  role: Assistant Professor, Dalhousie University
+  url: https://www.dal.ca/faculty/computerscience/faculty-staff/finlay-maguire.html
+  episodes:
+  - '140'
+  - '141'
+  - '111'
+  - '99'
+  - '76'
+  - '54'
+  - '53'
+  - '33'
+- name: Frank Ambrosio
+  role: Theiagen Genomics
+  episodes:
+  - '98'
+- name: Grace Blackwell
+  role: Postdoctoral Fellow, European Bioinformatics Institute and Wellcome Sanger Institute
+  episodes:
+  - '77'
+- name: Grant McKenzie
+  aliases:
+  - Grant Mackenzie
+  role: Clinical Epidemiologist, MRC Unit The Gambia
+  episodes:
+  - '50'
+- name: Heather Felgate
+  role: Postdoctoral Researcher, Quadram Institute Bioscience
+  episodes:
+  - '106'
+  - '105'
+- name: Henk den Bakker
+  aliases:
+  - Henk
+  role: Food Safety Informatics Group, University of Georgia
+  url: https://github.com/hcdenbakker/sepia
+  episodes:
+  - '88'
+  - '74'
+- name: Iain Sutcliffe
+  role: Professor of Microbiology, Northumbria University; Chair, International Committee of Systematics and Prokaryotes
+  url: https://www.northumbria.ac.uk/about-us/our-staff/s/iain-sutcliffe/
+  episodes:
+  - '71'
+  - '70'
+  - '69'
+- name: Jennifer Lu
+  role: Staff Scientist, Johns Hopkins University Center for Computational Biology
+  episodes:
+  - '104'
+  - '103'
+- name: Jill Hagey
+  role: Researcher
+  url: https://jvhagey.github.io
+  episodes:
+  - '81'
+  - '80'
+- name: Joel Sevinsky
+  aliases:
+  - Joel
+  - Joel Savinsky
+  role: Founder and CEO, Theiagen Genomics
+  url: https://www.theiagen.com/
+  episodes:
+  - '90'
+  - '89'
+- name: Joshua Quick
+  role: University of Birmingham
+  url: https://twitter.com/Scalene
+  episodes:
+  - '44'
+- name: João Carriço
+  role: Bioinformatics Data Scientist, Biomerieux; Former Professor, University of Lisbon
+  episodes:
+  - '38'
+  - '37'
+- name: Justin O'Grady
+  role: Group Leader, Quadram Institute Bioscience; Associate Professor of Medical Microbiology, University of East
+    Anglia
+  url: https://research-portal.uea.ac.uk/en/persons/justin-ogrady
+  episodes:
+  - '31'
+  - '23'
+  - '21'
+- name: Kai Blin
+  role: Researcher in Computational Biology, Technical University of Denmark
+  url: https://github.com/kblin
+  episodes:
+  - '56'
+  - '55'
+- name: Kate Baker
+  role: Professor of Applied Microbial Genomics, University of Cambridge
+  url: https://www.infectiousdisease.cam.ac.uk/staff/kate-baker
+  episodes:
+  - '14'
+- name: Kelsey Florek
+  role: Senior Genomics and Data Scientist, Wisconsin State Laboratory of Hygiene
+  episodes:
+  - '79'
+  - '78'
+- name: Kevin Libuit
+  role: Theiagen Genomics; Former Virginia State Public Health Lab
+  episodes:
+  - '58'
+  - '57'
+- name: Kostas Konstantinidis
+  role: Richard C. Tucker Professor, Georgia Institute of Technology
+  url: https://enve-omics.gatech.edu/
+  episodes:
+  - '125'
+  - '124'
+- name: Kristy Horan
+  role: Bioinformatician, Centre for Pathogen Genomics, Doherty Institute
+  episodes:
+  - '99'
+- name: Leighton Pritchard
+  role: Strathclyde Chancellor's Fellow, Strathclyde Institute of Pharmacy and Biomedical Sciences
+  episodes:
+  - '68'
+  - '67'
+- name: Leo Martins
+  aliases:
+  - Leonardo de Oliveira Martins
+  role: Head of Phylogenomics, Quadram Institute Bioscience
+  url: https://quadram.ac.uk/people/leonardo-de-oliveira-martins/
+  episodes:
+  - '87'
+  - '86'
+  - '47'
+  - '46'
+  - '17'
+  - '16'
+  - '12'
+  - '11'
+- name: Lingzi Xiaoli
+  role: CDC Researcher
+  url: https://www.linkedin.com/in/lingzi-xiaoli-27b87174
+  episodes:
+  - '81'
+  - '80'
+- name: Mads Albertsen
+  role: Professor, Center of Microbial Communities, Aalborg University
+  url: https://twitter.com/mads_albertsen
+  episodes:
+  - '52'
+  - '51'
+- name: Marike Palmer
+  role: Postdoctoral Researcher, School of Life Sciences, University of Nevada
+  episodes:
+  - '108'
+  - '107'
+- name: Mark Pallen
+  role: Professor of Microbial Genomics, University of East Anglia
+  url: https://www.cmi-norwich.ac.uk/people/prof-mark-pallen/
+  episodes:
+  - '85'
+  - '84'
+  - '82'
+  - '76'
+  - '71'
+  - '70'
+  - '69'
+- name: Megan Phillips
+  role: PhD Student, Emory University
+  episodes:
+  - '138'
+- name: Miguel Rodriguez
+  role: Assistant Professor of Bioinformatics, University of Innsbruck
+  episodes:
+  - '108'
+  - '107'
+- name: Muhammad Yasir
+  role: Postdoctoral Researcher, Quadram Institute Bioscience
+  episodes:
+  - '106'
+  - '105'
+- name: Natacha Couto
+  role: Data Scientist, Center of Genomic Pathogen Surveillance, University of Oxford
+  episodes:
+  - '102'
+  - '101'
+- name: Natalia Rincon
+  role: PhD Student, Biomedical Engineering, Johns Hopkins University
+  episodes:
+  - '104'
+  - '103'
+- name: Niamh Tumelty
+  role: Head of Research Services and STEM Libraries, University of Cambridge
+  episodes:
+  - '39'
+- name: Nick Loman
+  role: University of Birmingham
+  episodes:
+  - '85'
+  - '41'
+  - '32'
+  - '18'
+- name: Nikhita Puthuveetil
+  role: Senior Bioinformatician, American Type Culture Collection (ATCC)
+  url: https://scholar.google.com/citations?user=0NwDtEkAAAAJ&hl=en
+  episodes:
+  - '135'
+- name: Ozan Gundogdu
+  role: Assistant Professor and Foodborne Enteric Pathogen Group Leader, London School of Hygiene and Tropical Medicine
+  url: https://www.lshtm.ac.uk/aboutus/people/gundogdu.ozan
+  episodes:
+  - '63'
+  - '62'
+  - '18'
+- name: Peter van Heusden
+  role: Bioinformatician, South African National Bioinformatics Institute
+  url: https://twitter.com/pvanheus
+  episodes:
+  - '49'
+  - '48'
+- name: Phil Ashton
+  role: Bioinformatician, Malawi Liverpool Welcome Unit
+  episodes:
+  - '35'
+  - '34'
+- name: Phil Hugenholtz
+  role: Director, Australian Center for Ecogenomics, University of Queensland
+  url: https://scmb.uq.edu.au/profile/324/phil-hugenholtz
+  episodes:
+  - '71'
+  - '70'
+  - '69'
+- name: Radosław Popławski
+  role: CLIMB Cloud Manager, University of Birmingham
+  episodes:
+  - '32'
+- name: Richa Agarwala
+  role: Genome Assembly Developer, NCBI
+  episodes:
+  - '19'
+- name: Robert Petit
+  role: Bactopia Developer, Wyoming Public Health Laboratory
+  episodes:
+  - '129'
+  - '73'
+  - '72'
+- name: Ruth Timme
+  role: GenomeTrakr Network, US Food and Drug Administration
+  episodes:
+  - '113'
+  - '26'
+- name: Sam Nicholls
+  role: Postdoctoral Researcher, University of Birmingham
+  episodes:
+  - '32'
+- name: Sam Sheppard
+  role: Professor of Microbial Genomics and Evolution, University of Oxford
+  url: https://www.ineosoxford.ox.ac.uk/person/sam-sheppard
+  episodes:
+  - '116'
+  - '43'
+- name: Sara Zufan
+  role: ORISE Postdoctoral Fellow, USDA/NIH
+  episodes:
+  - '139'
+- name: Suzie Hingley-Wilson
+  role: Lecturer in Bacteriology, University of Surrey
+  episodes:
+  - '65'
+  - '64'
+- name: Theo Sanderson
+  role: Assistant Professor, London School of Hygiene and Tropical Medicine
+  url: https://pathoplexus.org/about/development-team
+  episodes:
+  - '145'
+  - '144'
+- name: Tim Dallman
+  role: Utrecht University, Veterinary Faculty; WHO Pandemic and Epidemic Intelligence Hub
+  episodes:
+  - '130'
+- name: Torsten Seemann
+  aliases:
+  - Torsten
+  role: Lead Bioinformatician, Centre for Pathogen Genomics, Doherty Institute
+  url: https://www.doherty.edu.au/people/associate-professor-torsten-seemann
+  episodes:
+  - '140'
+  - '141'
+  - '131'
+  - '99'
+  - '95'
+  - '6'
+- name: Tue Sparholt Jørgensen
+  aliases:
+  - Tue Jorgensen
+  role: Researcher in Microbial Genomics, Technical University of Denmark
+  episodes:
+  - '56'
+  - '55'
+- name: Verity Hill
+  role: University of Edinburgh
+  episodes:
+  - '41'
+- name: Will Hsiao
+  aliases:
+  - William Hsiao
+  role: Associate Professor, Simon Fraser University
+  url: https://www.sfu.ca/fhs/about/people/profiles/william-hsiao.html
+  episodes:
+  - '112'
+  - '54'
+  - '53'
+- name: Will Rowe
+  role: University of Birmingham, Postdoctoral Researcher
+  episodes:
+  - '42'
+- name: Wytamma Wirth
+  role: Postdoctoral Research Officer, Doherty Institute
+  url: https://www.wytamma.com/
+  episodes:
+  - '115'
+  - '114'
+- name: Zamin Iqbal
+  role: Research Group Leader, European Bioinformatics Institute
+  episodes:
+  - '77'
+- name: Áine O'Toole
+  role: University of Edinburgh,
+  url: https://github.com/cov-lineages/pangolin
+  episodes:
+  - '42'

@@ -7,6 +7,12 @@ layout: none
   <head>
     {%- include analytics.html -%}
     {%- include head.html -%}
+    {%- unless page.homepage_refresh %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@800&amp;family=Host+Grotesk:wght@400;600;700&amp;display=swap">
+    {%- endunless %}
+    <link rel="stylesheet" href="{{ '/assets/css/site-refresh.css' | relative_url }}">
     <script>
       {%- include scripts/utils/utils.js -%}
       {%- include scripts/lib/throttle.js -%}
@@ -14,7 +20,8 @@ layout: none
     </script>
     {%- include scripts/variables.html -%}
   </head>
-  <body>
+  {%- assign page_kind = page.path | split: '/' | last | split: '.' | first | downcase %}
+  <body class="mb-site{% unless page.homepage_refresh %} mb-inner{% endunless %}{% if page.episode %} mb-page-episode{% else %} mb-page-{{ page_kind | escape }}{% endif %}">
     <div class="root" data-is-touch="false">
       {{ content }}
     </div>

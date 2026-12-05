@@ -1,0 +1,67 @@
+---
+layout: page
+title: Podcast guests
+description: Browse guests of the MicroBinfie Podcast and find their episodes.
+---
+
+{%- assign episodes = site.posts | where_exp: "post", "post.episode" -%}
+{%- assign profiles = site.data.guests -%}
+{%- assign guest_names = profiles | map: "name" -%}
+{%- assign profile_names = guest_names -%}
+{%- assign host_names = "Andrew Page|Lee Katz|Nabil-Fareed Alikhan" | split: "|" -%}
+{%- assign episode_names = episodes | map: "guests" | join: "|" | split: "|" | uniq -%}
+{%- for profile in profiles -%}
+  {%- if profile.aliases -%}
+    {%- assign profile_names = profile_names | concat: profile.aliases -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for name in episode_names -%}
+  {%- unless profile_names contains name or host_names contains name or name == empty -%}
+    {%- assign new_name = name | split: "|" -%}
+    {%- assign guest_names = guest_names | concat: new_name -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign guest_names = guest_names | sort_natural -%}
+
+<p>Meet {{ guest_names.size }} of the people who’ve joined us on MicroBinfie. Open a guest’s appearances to find their episode notes.</p>
+
+<ul class="mb-guests">
+  {%- for name in guest_names -%}
+    {%- assign profile = profiles | where: "name", name | first -%}
+    {%- assign matching_names = name | split: "|" -%}
+    {%- if profile.aliases -%}
+      {%- assign matching_names = matching_names | concat: profile.aliases -%}
+    {%- endif -%}
+    {%- assign appearances = 0 -%}
+    {%- capture appearance_links -%}
+      {%- for episode in episodes -%}
+        {%- assign number = episode.episode | append: "" -%}
+        {%- assign appears = false -%}
+        {%- if profile.episodes contains number -%}
+          {%- assign appears = true -%}
+        {%- else -%}
+          {%- for guest in episode.guests -%}
+            {%- if matching_names contains guest -%}
+              {%- assign appears = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if appears -%}
+          {%- assign appearances = appearances | plus: 1 -%}
+          <li><a href="{{ episode.url | relative_url }}">{{ episode.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if appearances > 0 -%}
+      <li class="mb-guest">
+        <h2>{% if profile.url %}<a href="{{ profile.url | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}</h2>
+        {%- if profile.role %}<p>{{ profile.role | escape }}</p>{% endif -%}
+        <details>
+          <summary>{{ appearances }} {% if appearances == 1 %}appearance{% else %}appearances{% endif %}</summary>
+          <ul>{{ appearance_links }}</ul>
+        </details>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

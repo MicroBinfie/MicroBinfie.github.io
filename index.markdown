@@ -96,6 +96,6 @@ https://soundcloud.com/microbinfie/tracks](https://soundcloud.com/microbinfie/tr
 
   <div class="mb-shell mb-original article__content">
     {{ original_home_content | markdownify }}
-    <p><a href="https://www.happykhan.com/microbinfie/guests">Browse the podcast guest directory</a></p>
+    <p><a href="{{ '/pages/guests.html' | relative_url }}">Browse the podcast guest directory</a></p>
   </div>
 </div>

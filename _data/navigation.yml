@@ -1,6 +1,8 @@
 header:
   - title: Episodes
     url:   /pages/Episodes.html
+  - title: Guests
+    url:   /pages/guests.html
   - title: Book
     url:   /pages/book.html
   - title: Press
