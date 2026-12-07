@@ -17,6 +17,7 @@
   episodes:
   - '31'
 - name: Anna Price
+  url: https://isambard-sc.github.io/team-guide/about-the-team/#anna-price
   role: Research Software Engineer, Cardiff University
   episodes:
   - '42'
@@ -26,6 +27,8 @@
   url: https://www.researchgate.net/profile/Anthony-Underwood-4
   episodes:
   - '76'
+- name: Archie Worwui
+  url: https://orcid.org/0000-0002-3596-5924
 - name: Arnoud van Vliet
   url: https://provost.ncsu.edu/global-one-health-academy/people/arnoud-h-m-van-vliet/
 - name: Arthur Shem Kasambula
@@ -57,6 +60,7 @@
   episodes:
   - '128'
 - name: Clement Tsui
+  url: https://datascienceandhealth.ubc.ca/people/clement-tsui
   role: Weill Cornell Medicine, Qatar
   episodes:
   - '76'
@@ -412,10 +416,12 @@
   - '70'
   - '69'
 - name: Radosław Popławski
+  url: https://www.climb.ac.uk/about/team/
   role: CLIMB Cloud Manager, University of Birmingham
   episodes:
   - '32'
 - name: Richa Agarwala
+  url: https://orcid.org/0000-0002-5518-9723
   role: Genome Assembly Developer, NCBI
   episodes:
   - '19'
